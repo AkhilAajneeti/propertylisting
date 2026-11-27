@@ -692,7 +692,8 @@ span img {
 
 
 .banner-row {
-  background: url("/project-banner.webp") center/cover no-repeat;
+  /* project-banner.webp is not in public/ - the rule 404s and paints
+     nothing. Restore the url() here if the image is ever added. */
   min-height: 300px;
   border-bottom-right-radius: 2rem;
 }

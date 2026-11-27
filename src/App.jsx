@@ -30,6 +30,7 @@ import DoorstepPropertyAccess from "./pages/DoorstepPropertyAccess";
 import ClientRegistration from "./pages/ClientRegistration";
 import PaymentStatus from "./pages/PaymentStatus";
 import BillionairesPropertyFestival from "./pages/BillionairesPropertyFestival";
+import NotFound from "./pages/NotFound";
 gsap.registerPlugin(ScrollTrigger); // 👈 REQUIRED
 function App() {
   useEffect(() => {
@@ -106,6 +107,8 @@ function App() {
           path="/billionaires-property-festival"
           element={<BillionairesPropertyFestival />}
         />
+        {/* Last, so it only catches what nothing above matched. */}
+        <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />
     </>

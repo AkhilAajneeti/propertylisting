@@ -1,9 +1,39 @@
-import React, { useEffect, useState } from "react";
-import { FaBriefcase, FaRegBuilding } from "react-icons/fa";
-import { CiSearch } from "react-icons/ci";
+import React, { useEffect, useMemo, useState } from "react";
+import { FaBriefcase, FaRegBuilding, FaSearch } from "react-icons/fa";
 import { FaLocationDot } from "react-icons/fa6";
 import { Link } from "react-router-dom";
 import { getJobs } from "../api/jobApi";
+
+// The API has no `type` field - the job type is only written inside the
+// rich-text `description` HTML (e.g. "<p>Full time&nbsp;</p>"). These
+// patterns pull it back out. Order matters: the most specific type wins,
+// so "full time internship" is read as an Internship.
+const JOB_TYPE_PATTERNS = [
+  { label: "Internship", re: /intern(ship)?\b/i },
+  { label: "Part Time", re: /part[\s-]?time/i },
+  { label: "Contract", re: /contract(ual)?\b/i },
+  { label: "Freelance", re: /freelanc(e|er|ing)/i },
+  { label: "Full Time", re: /full[\s-]?time/i },
+];
+
+// Rich text from the CMS, flattened to plain words we can match against.
+const stripHtml = (html) =>
+  String(html || "")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/\s+/g, " ")
+    .trim();
+
+// `job.type` is checked first so this keeps working if the backend ever
+// starts sending a real field.
+const detectJobType = (job) => {
+  const haystack = [job.type, job.title, job.description, job.requirements]
+    .map(stripHtml)
+    .join(" ");
+  const match = JOB_TYPE_PATTERNS.find(({ re }) => re.test(haystack));
+  return match ? match.label : "";
+};
 
 const JobSection = () => {
   const [jobs, setJobs] = useState([]);
@@ -18,26 +48,58 @@ const JobSection = () => {
     jobType: "All Job Types",
   });
 
+  // Filters as you type, like the two dropdowns - there is no Search button
+  // to press any more, so nothing should be waiting on one.
+  const [keyword, setKeyword] = useState("");
+
   useEffect(() => {
     getJobs()
       .then((data) => {
         setJobs(data);
-        setFilteredJobs(data);
       })
       .catch((err) => console.log("Error fetching jobs:", err));
   }, []);
 
-  // Create dynamic dropdown values
-  const Location = [
-    "All Locations",
-    ...new Set(jobs.map((job) => job.location).filter(Boolean)),
-  ];
+  // Resolve each job's type once, so filtering and rendering agree.
+  const jobsWithType = useMemo(
+    () => jobs.map((job) => ({ ...job, jobType: detectJobType(job) })),
+    [jobs],
+  );
 
-  const JobTypes = ["All Job Types", "Full Time", "Part Time", "Internship"];
+  // Create dynamic dropdown values. The CMS data is not consistently cased
+  // ("Pune" and "pune" both occur), which listed the same city twice, so
+  // locations are de-duplicated case-insensitively and shown title-cased.
+  const Location = useMemo(() => {
+    const seen = new Map();
+    jobs.forEach((job) => {
+      const name = (job.location || "").trim();
+      if (!name) return;
+      const key = name.toLowerCase();
+      if (!seen.has(key)) {
+        seen.set(
+          key,
+          name.replace(/\S+/g, (w) => w[0].toUpperCase() + w.slice(1)),
+        );
+      }
+    });
+    return ["All Locations", ...seen.values()];
+  }, [jobs]);
+
+  // Only offer the types that actually exist in the current openings,
+  // listed in the canonical order rather than whatever order jobs arrive in.
+  const JobTypes = useMemo(() => {
+    const present = new Set(jobsWithType.map((job) => job.jobType));
+    return [
+      "All Job Types",
+      ...JOB_TYPE_PATTERNS.map(({ label }) => label).filter((label) =>
+        present.has(label),
+      ),
+    ];
+  }, [jobsWithType]);
 
   // Apply filters
   useEffect(() => {
-    const result = jobs.filter((job) => {
+    const result = jobsWithType.filter((job) => {
       const matchLocation =
         filters.location === "All Locations" ||
         (job.location || "")
@@ -46,14 +108,31 @@ const JobSection = () => {
 
       const matchType =
         filters.jobType === "All Job Types" ||
-        (job.type || "").toLowerCase().includes(filters.jobType.toLowerCase());
+        job.jobType === filters.jobType;
 
-      return matchLocation && matchType;
+      // Searches the title, city and the posting text itself, so "sales",
+      // "pune" and "tele caller" all find something.
+      const matchKeyword =
+        !keyword.trim() ||
+        [job.title, job.location, job.jobType, stripHtml(job.description)]
+          .join(" ")
+          .toLowerCase()
+          .includes(keyword.trim().toLowerCase());
+
+      return matchLocation && matchType && matchKeyword;
     });
 
     setFilteredJobs(result);
     setCurrentPage(1);
-  }, [filters, jobs]);
+  }, [filters, keyword, jobsWithType]);
+  // If the openings change and the chosen type is no longer offered, the
+  // select would show a value the list does not contain and match nothing.
+  useEffect(() => {
+    if (!JobTypes.includes(filters.jobType)) {
+      setFilters((prev) => ({ ...prev, jobType: "All Job Types" }));
+    }
+  }, [JobTypes, filters.jobType]);
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [currentPage]);
@@ -64,6 +143,18 @@ const JobSection = () => {
         <h2 className="filter-title">Filter By</h2>
 
         <div className="filter-controls">
+          <div className="filter-search">
+            <FaSearch className="search-input-icon" />
+            <input
+              type="text"
+              className="filter-search-input"
+              value={keyword}
+              onChange={(e) => setKeyword(e.target.value)}
+              placeholder="Search job title"
+              aria-label="Search jobs by job title"
+            />
+          </div>
+
           <div className="filter-select">
             <select
               value={filters.location}
@@ -93,10 +184,6 @@ const JobSection = () => {
           </div>
         </div>
 
-        <button className="search-btn">
-          Search &nbsp;
-          <CiSearch />
-        </button>
       </div>
 
       <h3 className="job-count">
@@ -113,9 +200,13 @@ const JobSection = () => {
                 <p className="job-meta">
                   {job.salary && <span>◆ Rs. {job.salary}</span>}
 
-                  {job.salary && job.location && <br />}
+                  {job.salary && (job.location || job.jobType) && <br />}
 
                   {job.location && <span>◆ {job.location}</span>}
+
+                  {job.location && job.jobType && <span>&nbsp;&nbsp;</span>}
+
+                  {job.jobType && <span>◆ {job.jobType}</span>}
                 </p>
               </div>
               <Link className="apply-btn" to={`/job/${job.job_slug}`}>
@@ -125,8 +216,20 @@ const JobSection = () => {
           ))
         ) : (
           <p className="no-results text-center pt-5">
-            No job openings available at the moment. <br /> Please check back
-            later for new opportunities.
+            {jobs.length > 0 ? (
+              /* There ARE openings - the filters just excluded them all. The
+                 old copy claimed there were none, which read as "don't
+                 bother applying". */
+              <>
+                No openings match your search. <br /> Try a different keyword
+                or location.
+              </>
+            ) : (
+              <>
+                No job openings available at the moment. <br /> Please check
+                back later for new opportunities.
+              </>
+            )}
           </p>
         )}
       </div>

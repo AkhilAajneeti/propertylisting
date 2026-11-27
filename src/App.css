@@ -424,7 +424,6 @@ html.lenis {
 
 .widget_recent_post li {
   padding-left: 20px;
-  background: url(../images_02/list-arrow.html) left 2px no-repeat;
   border-bottom: solid 1px #222;
   padding-bottom: 7px;
   margin-bottom: 5px;
@@ -486,7 +485,6 @@ html.lenis {
 
 .widget .comments li {
   padding-left: 20px;
-  background: url(../images_02/list-arrow.html) left 2px no-repeat;
   border-bottom: solid 1px var(--bg-dark-3);
   padding-bottom: 7px;
   margin-bottom: 5px;
@@ -2615,6 +2613,64 @@ p {
   pointer-events: none;
 }
 
+/* Keyword search field. First of the three controls, ahead of the two
+   selects, and built to match them - same underline, same font size. There
+   is no Search button: the field filters as you type, like the selects. */
+.filter-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  /* No flex-grow: a modest base width keeps the field the same visual
+     weight as the two selects rather than stretching across the bar. */
+  flex: 0 1 200px;
+  min-width: 0;
+}
+
+.filter-search-input {
+  width: 100%;
+  min-width: 0;
+  /* Left padding clears the magnifier. */
+  padding: 10px 16px 10px 34px;
+  border: none;
+  border-bottom: 1px solid #b1b1b1;
+  font-size: 18px;
+  background-color: #fff;
+  color: #333;
+  text-overflow: ellipsis;
+  transition: border-color 0.3s;
+}
+
+.filter-search-input::placeholder {
+  color: #9a9a9a;
+}
+
+.filter-search-input:focus {
+  outline: none;
+  border-color: #f3b000;
+}
+
+/* Positioned to mirror .select-icon on the two dropdowns, so all three
+   controls carry their icon at the same size and offset. */
+.search-input-icon {
+  position: absolute;
+  left: 10px;
+  top: 12px;
+  color: #666;
+  pointer-events: none;
+}
+
+/* There is an unscoped `svg path` rule further up this file (meant for the
+   animated checkbox tick) that puts stroke-dasharray/dashoffset 34 and a
+   white 3px stroke on EVERY path on the site. On a stroke-drawn icon that
+   leaves only a fragment of the shape visible - which is why the search
+   magnifier came out as a stray arc. Undone here for this icon. */
+.search-input-icon path {
+  stroke: none;
+  stroke-width: 0;
+  stroke-dasharray: none;
+  stroke-dashoffset: 0;
+}
+
 /* Has to sit after the rules above, not in the max-width:580px block higher
    up the file - same specificity, so source order decides. */
 @media (max-width: 767.98px) {
@@ -2627,6 +2683,19 @@ p {
 
   .filter-select {
     width: 100%;
+  }
+
+  /* flex-basis runs along the main axis, so the 200px that sets the field's
+     width in a row would set its HEIGHT once the bar stacks. */
+  .filter-search {
+    width: 100%;
+    flex: 0 0 auto;
+  }
+
+  /* Matches the 20px the selects are bumped to on phones. 16px is also the
+     floor below which iOS Safari zooms the page on focus. */
+  .filter-search-input {
+    font-size: 20px;
   }
 }
 
@@ -5901,5 +5970,85 @@ p {
 @media (max-width: 767.98px) {
   .jv-logo {
     width: 100px;
+  }
+}
+
+/* ===========================
+   404 / Not Found
+=========================== */
+.notfound-wrap {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.notfound-code {
+  font-size: 96px;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 8px;
+  background: linear-gradient(327deg, #c80a17 20%, #000000 45%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.notfound-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 12px;
+}
+
+.notfound-text {
+  font-size: 18px;
+  color: #606060;
+  max-width: 520px;
+  margin-bottom: 28px;
+}
+
+.notfound-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+}
+
+.notfound-btn {
+  display: inline-block;
+  padding: 13px 28px;
+  border-radius: 8px;
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  color: #fff;
+  background: linear-gradient(327deg, #c80a17 20%, #000000) 45%;
+  transition: 0.3s;
+}
+
+.notfound-btn:hover {
+  color: #fff;
+  opacity: 0.9;
+}
+
+.notfound-btn-alt {
+  background: linear-gradient(108deg, #f5ebac 15.49%, #b49249 100%);
+}
+
+@media (max-width: 580px) {
+  .notfound-code {
+    font-size: 72px;
+  }
+
+  .notfound-title {
+    font-size: 26px;
+  }
+
+  .notfound-text {
+    font-size: 16px;
   }
 }

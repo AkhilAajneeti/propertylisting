@@ -15,10 +15,15 @@ createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <Provider store={store}>
       <BrowserRouter>
+        {/* App has to sit INSIDE HelmetProvider - every page's <SEO> renders
+            a <Helmet>, and those need the provider as an ancestor. React 19
+            hoists the tags natively so nothing is broken today, but the
+            moment this is downgraded or given SSR, the tags would stop
+            working. Order is unchanged: toasts first, then the app. */}
         <HelmetProvider>
           <ToastContainer position="top-right" autoClose={3000} />
+          <App />
         </HelmetProvider>
-        <App />
       </BrowserRouter>
     </Provider>
   </React.StrictMode>,
