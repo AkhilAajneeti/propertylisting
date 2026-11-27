@@ -35,6 +35,11 @@ const detectJobType = (job) => {
   return match ? match.label : "";
 };
 
+const DEFAULT_FILTERS = {
+  location: "All Locations",
+  jobType: "All Job Types",
+};
+
 const JobSection = () => {
   const [jobs, setJobs] = useState([]);
   const [filteredJobs, setFilteredJobs] = useState([]);
@@ -43,14 +48,22 @@ const JobSection = () => {
   const indexOfLast = currentPage * jobsPerPage;
   const indexOfFirst = indexOfLast - jobsPerPage;
   const currentJobs = filteredJobs.slice(indexOfFirst, indexOfLast);
-  const [filters, setFilters] = useState({
-    location: "All Locations",
-    jobType: "All Job Types",
-  });
+  const [filters, setFilters] = useState(DEFAULT_FILTERS);
 
   // Filters as you type, like the two dropdowns - there is no Search button
   // to press any more, so nothing should be waiting on one.
   const [keyword, setKeyword] = useState("");
+
+  // Drives both the reset and whether Clear Filters is worth pressing.
+  const hasActiveFilters =
+    keyword.trim() !== "" ||
+    filters.location !== DEFAULT_FILTERS.location ||
+    filters.jobType !== DEFAULT_FILTERS.jobType;
+
+  const clearFilters = () => {
+    setFilters(DEFAULT_FILTERS);
+    setKeyword("");
+  };
 
   useEffect(() => {
     getJobs()
@@ -129,7 +142,7 @@ const JobSection = () => {
   // select would show a value the list does not contain and match nothing.
   useEffect(() => {
     if (!JobTypes.includes(filters.jobType)) {
-      setFilters((prev) => ({ ...prev, jobType: "All Job Types" }));
+      setFilters((prev) => ({ ...prev, jobType: DEFAULT_FILTERS.jobType }));
     }
   }, [JobTypes, filters.jobType]);
 
@@ -184,6 +197,16 @@ const JobSection = () => {
           </div>
         </div>
 
+        {/* Always rendered rather than shown on demand, so the bar does
+            not change height the moment someone picks a filter. */}
+        <button
+          type="button"
+          className="clear-filter-btn"
+          onClick={clearFilters}
+          disabled={!hasActiveFilters}
+        >
+          Clear Filters
+        </button>
       </div>
 
       <h3 className="job-count">

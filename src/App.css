@@ -2671,6 +2671,33 @@ p {
   stroke-dashoffset: 0;
 }
 
+/* Clear Filters sits in the slot on the right of the bar. Outlined rather
+   than filled, so it reads as the secondary action next to the three
+   controls instead of competing with them. */
+.clear-filter-btn {
+  border: 1px solid #c80a17;
+  border-radius: 8px;
+  background: transparent;
+  color: #c80a17;
+  padding: 10px 22px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.clear-filter-btn:hover:not(:disabled) {
+  background: linear-gradient(327deg, #c80a17 20%, #000000) 45%;
+  color: #fff;
+}
+
+/* Nothing to clear yet - kept in place so the bar keeps its height. */
+.clear-filter-btn:disabled {
+  border-color: #d8d8d8;
+  color: #b1b1b1;
+  cursor: default;
+}
+
 /* Has to sit after the rules above, not in the max-width:580px block higher
    up the file - same specificity, so source order decides. */
 @media (max-width: 767.98px) {
@@ -2696,6 +2723,11 @@ p {
      floor below which iOS Safari zooms the page on focus. */
   .filter-search-input {
     font-size: 20px;
+  }
+
+  .clear-filter-btn {
+    width: 100%;
+    padding: 13px 22px;
   }
 }
 
