@@ -342,7 +342,13 @@ const ProjectDetailPage = () => {
                   project.Amenities.map((item, index) => (
                     <span className="features" key={index}>
                       <span className="icon">
-                        <img src="/air-conditioning.png" width="34" />
+                        <img
+                          src="/air-conditioning.png"
+                          alt=""
+                          aria-hidden="true"
+                          width="34"
+                          height="34"
+                        />
                       </span>
                       <span className="txt"> {item}</span>
                     </span>

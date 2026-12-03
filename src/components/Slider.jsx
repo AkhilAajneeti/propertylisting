@@ -224,7 +224,11 @@ export default function Slider() {
                 value={searchText}
                 onChange={(e) => setSearchText(e.target.value)}
               />
-              <button className="search-btn" onClick={handleSearch}>
+              <button
+                className="search-btn"
+                onClick={handleSearch}
+                aria-label="Search properties"
+              >
                 <FaSearch />
               </button>
             </div>

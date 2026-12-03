@@ -10,7 +10,7 @@ const locations = [
 const Location = () => (
   <MapContainer center={[28.5016, 77.4085]} zoom={12} style={{ height: "500px", width: "100%" }} className='py-5'>
    <TileLayer
-      attribution='&copy; <a href="https://www.openstreetmap.org/copyright"></a> Jenika Venture'
+      attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors | Jenika Ventures'
       url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
     />
     {locations.map((loc, i) => (

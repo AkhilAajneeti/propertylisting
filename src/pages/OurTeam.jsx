@@ -195,10 +195,14 @@ const OurTeam = () => {
               <p className="text-start text-drop__line fw-bold fs-4">
                 Abhishek Raj
               </p>
-              <a href="https://www.linkedin.com/in/abhishek-raj-42490b21/">
+              <a
+                href="https://www.linkedin.com/in/abhishek-raj-42490b21/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <img
                   src="/linkedin2.png"
-                  alt="teamImg"
+                  alt="Abhishek Raj on LinkedIn"
                   loading="lazy"
                   className="links text-drop__line"
                 />
@@ -226,10 +230,14 @@ const OurTeam = () => {
           <div className="col-12 col-sm-6 d-flex flex-column justify-content-center p-2 order-sm-1 order-2">
             <div className="maintext">
               <p className="text-drop__line fw-bold fs-4">Priyanka Marwha</p>
-              <a href=" https://www.linkedin.com/in/priyanka-marwha-61290948/">
+              <a
+                href="https://www.linkedin.com/in/priyanka-marwha-61290948/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <img
                   src="/linkedin2.png"
-                  alt="teamImg"
+                  alt="Priyanka Marwha on LinkedIn"
                   loading="lazy"
                   className="links text-drop__line"
                 />

@@ -81,7 +81,7 @@ const DetailPageNavbar = ({ project }) => {
         <a href="/">
           <img
             src="/JV-Logo.png"
-            alt="/JV-Logo.png"
+            alt="Jenika Ventures"
             className="projectLogo d-none d-md-block"
           />
         </a>

@@ -9,11 +9,16 @@ const ContactBtn = ({ project }) => {
         target="_blank"
         rel="noopener noreferrer"
         className="whatsapp-btn"
+        aria-label="Chat with us on WhatsApp"
       >
         <FaWhatsapp size={22} />
       </a>
 
-      <a href={`tel:${project.Mobile}`} className="call-btn">
+      <a
+        href={`tel:${project.Mobile}`}
+        className="call-btn"
+        aria-label="Call us"
+      >
         <FaPhoneAlt size={22} />
       </a>
     </div>

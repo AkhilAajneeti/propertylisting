@@ -39,6 +39,9 @@ const BlogDetailPage = () => {
   }, []);
   if (loading || !blog) return <Loader />;
 
+  const shareUrl = encodeURIComponent(window.location.href);
+  const shareTitle = encodeURIComponent(blog.title || "");
+
   return (
     <div>
       <SEO
@@ -102,13 +105,33 @@ const BlogDetailPage = () => {
             {/* Share */}
             <div className="share-box mt-5 d-flex align-items-center gap-3">
               <h5 className="fw-bold">Share:</h5>
-              <a className="share-btn">
+              {/* These had no href at all, so they were not links and did
+                  nothing when clicked. They now open the real share dialog. */}
+              <a
+                className="share-btn"
+                href={`https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Share on Facebook"
+              >
                 <FaFacebookF />
               </a>
-              <a className="share-btn">
+              <a
+                className="share-btn"
+                href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Share on LinkedIn"
+              >
                 <FaLinkedinIn />
               </a>
-              <a className="share-btn">
+              <a
+                className="share-btn"
+                href={`https://twitter.com/intent/tweet?url=${shareUrl}&text=${shareTitle}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Share on X"
+              >
                 <FaTwitter />
               </a>
             </div>

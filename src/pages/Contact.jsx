@@ -302,27 +302,45 @@ const Contact = () => {
                   <a
                     href="https://www.facebook.com/jenikaventures"
                     className="text-light"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Jenika Ventures on Facebook"
                   >
                     <FaFacebookF className="brown" />
                   </a>
-                  <a href="https://x.com/JenikaVentures" className="text-light">
+                  <a
+                    href="https://x.com/JenikaVentures"
+                    className="text-light"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Jenika Ventures on X"
+                  >
                     <FaTwitter className="brown" />
                   </a>
                   <a
-                    href="https://www.linkedin.com/company/71280221/admin/dashboard/"
+                    href="https://www.linkedin.com/company/71280221/"
                     className="text-light"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Jenika Ventures on LinkedIn"
                   >
                     <FaLinkedinIn className="brown" />
                   </a>
                   <a
                     href="https://www.instagram.com/jenikaventures/"
                     className="text-light"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Jenika Ventures on Instagram"
                   >
                     <FaInstagram className="brown" />
                   </a>
                   <a
                     href="https://www.youtube.com/@jenikaventures"
                     className="text-light"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Jenika Ventures on YouTube"
                   >
                     <FaYoutube className="brown" />
                   </a>
