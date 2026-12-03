@@ -52,14 +52,6 @@ const NotFound = () => {
               Browse Projects
             </Link>
           </div>
-
-          <div className="nf-links">
-            <span className="nf-links__label">Or try:</span>
-            <Link to="/whoweare">Who We Are</Link>
-            <Link to="/career">Careers</Link>
-            <Link to="/blog">Blog</Link>
-            <Link to="/contact">Contact Us</Link>
-          </div>
         </div>
       </section>
     </>
