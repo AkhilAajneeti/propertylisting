@@ -84,6 +84,20 @@ Festival page ka background 5001 pixel chaudi thi (zaroorat se 2.5 guna badi).
 
 - Ab har dropdown bolta hai ki wo kis cheez ka hai
 
+### 12. Mobile pe desktop ke banner download hona band <- *naya*
+Homepage ke har slider slide mein **do** photo thi - ek badi (desktop ke liye), ek chhoti (mobile ke liye). Jo nahi dikhani thi use CSS se chhupa diya gaya tha.
+
+**Dikkat:** CSS se chhupane se download band nahi hota. Phone par badi wali bhi download hoti thi aur kabhi dikhti hi nahi thi.
+
+- Mobile pe **~335 KB bachaya**
+- Sabse buri baat: `banner-6.jpeg` (156 KB) ko "turant download karo" bola gaya tha, jabki mobile pe wo dikhti hi nahi - wo main banner ke saath bandwidth cheen rahi thi
+- Ab `<picture>` use kiya hai - browser khud decide karta hai aur **sirf ek** download karta hai
+
+### 13. Bootstrap ki bekaar JS file hataayi <- *naya*
+Ek 82 KB ki JavaScript file load ho rahi thi jiska poore project mein **ek bhi istemaal nahi** tha.
+
+- **928 KB se 846 KB**
+
 ---
 
 ## 🧪 Push karne se pehle ye test karo
@@ -108,6 +122,14 @@ Phir jo link aaye use kholo aur ye sab click karke dekho:
 - [ ] Billionaires Property Festival
 - [ ] Koi galat URL daalo (jaise /abcd) → 404 page aana chahiye
 - [ ] Har page pe footer apni jagah pe hai, kood nahi raha
+
+**Naya (banner change ke baad) - ye zaroor dekho:**
+
+- [ ] Homepage ka slider **mobile** pe sahi dikh raha hai (phone pe kholo, ya browser window chhoti karo)
+- [ ] Homepage ka slider **desktop** pe sahi dikh raha hai
+- [ ] Teeno slide badalte hain, koi khaali ya toota hua nahi
+- [ ] Slider ke neeche extra gap nahi aa gaya
+- [ ] Navbar ka mobile menu (hamburger) khulta aur band hota hai
 
 Page badalte waqt ek pal ke liye chhota loading animation aa sakta hai — **ye normal hai**, isi se speed badhi hai.
 
@@ -255,4 +277,39 @@ Hua kya: ye test **`npm run dev`** (local development server) pe chala hai. Dev 
 
 ---
 
-*Last update: 3 December 2026 (code splitting ke baad)*
+---
+
+## 📊 Live site ka asli score (3 Dec, mobile)
+
+| Cheez | Score |
+|---|---|
+| Performance | 50 |
+| **Accessibility** | **95** |
+| **Best Practices** | **100** |
+| **SEO** | **100** |
+| CLS (page hilna) | 0.004 |
+
+Teen cheezein green hain. Performance abhi bhi atki hui hai - **aur uski wajah frontend nahi hai.**
+
+### Performance 50 pe kyun atka hai
+
+Lighthouse ne khud bataya:
+
+- **"Use efficient cache lifetimes - 2,498 KB"** -> server pe caching off hai
+- **gzip off hai** -> JS 846 KB aur CSS 384 KB bina compress ke jaate hain
+
+Gzip on hote hi wahi files **846 KB -> 286 KB** aur **384 KB -> 58 KB** ho jaati hain.
+
+**Matlab har visitor ~900 KB extra download kar raha hai, bilkul bekaar.**
+
+Ye dono **server settings** hain. Frontend se theek **nahi** ho sakte. File ready hai: `deploy/nginx-jenikaventures.conf`
+
+### Honest baat
+
+Jab tak gzip aur caching on nahi hoti, mobile ka Performance score **60-65 se upar nahi jaayega**, chaahe frontend mein kitna bhi kaam kar lein. Frontend wala kaam ab kaafi had tak ho chuka hai.
+
+**Ab sabse zaroori kaam:** kisi aise bande ko dhoondho jiske paas server access ho, aur use `deploy/nginx-jenikaventures.conf` de do. Wo 10 minute ka kaam hai aur sabse bada farq laayega.
+
+---
+
+*Last update: 3 December 2026 (mobile banner fix ke baad)*
