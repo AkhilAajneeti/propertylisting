@@ -35,11 +35,25 @@ const ProjectCard = React.memo(({ project }) => {
             <h4 className="card-description fs-4">{project.Title}</h4>
             <p className="card-price fs-4 mb-0">
               {" "}
-              <img src="/rupee.png" alt="" className="project_param" />
+              <img
+                src="/rupee.png"
+                alt=""
+                className="project_param"
+                width="128"
+                height="128"
+                loading="lazy"
+              />
               {project.Price}
             </p>
             <p className="card-config">
-              <img src="/stack.png" alt="" className="project_param" />
+              <img
+                src="/stack.png"
+                alt=""
+                className="project_param"
+                width="128"
+                height="128"
+                loading="lazy"
+              />
               {project.Configuration?.length
                 ? formatConfigurationList(project.Configuration)
                 : "Configuration not available"}

@@ -74,7 +74,10 @@ function App() {
     <>
       <Navbar />
       <RefreshFromTop />
-      <Routes>
+      {/* Landmark for screen readers - lets them skip the nav
+          straight to the page content. Plain wrapper, no styles. */}
+      <main>
+        <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/whoweare" element={<Whoweare />} />
         <Route path="/blog" element={<Blog />} />
@@ -109,7 +112,8 @@ function App() {
         />
         {/* Last, so it only catches what nothing above matched. */}
         <Route path="*" element={<NotFound />} />
-      </Routes>
+        </Routes>
+      </main>
       <Footer />
     </>
   );

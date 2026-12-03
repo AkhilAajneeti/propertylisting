@@ -170,6 +170,7 @@ const JobSection = () => {
 
           <div className="filter-select">
             <select
+              aria-label="Filter jobs by location"
               value={filters.location}
               onChange={(e) =>
                 setFilters({ ...filters, location: e.target.value })
@@ -184,6 +185,7 @@ const JobSection = () => {
 
           <div className="filter-select">
             <select
+              aria-label="Filter jobs by job type"
               value={filters.jobType}
               onChange={(e) =>
                 setFilters({ ...filters, jobType: e.target.value })

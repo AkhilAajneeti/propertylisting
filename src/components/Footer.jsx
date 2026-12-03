@@ -59,7 +59,15 @@ export default function Footer() {
           <div className="col-lg-4 col-12 mb-4">
             {/* Logo */}
             {/* <h4 className="fw-bold mb-3">ANAROCK</h4> */}
-            <img src="/Group-2.png" alt="Anarock" height="100" className="" />
+            <img
+              src="/Group-2.png"
+              alt="Anarock"
+              width="272"
+              height="177"
+              style={{ height: "100px", width: "auto" }}
+              loading="lazy"
+              decoding="async"
+            />
             {/* <p className="mb-0 small fw-bold text-uppercase">Jenika Ventures</p> */}
 
             {/* Social Links */}

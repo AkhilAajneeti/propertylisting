@@ -22,6 +22,11 @@
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://jenikaventures.com/" />
   <link rel="icon" type="image/svg+xml" href="/Jenikalogo.png" />
+
+  <!-- The LCP element. Without this the browser only discovers it after
+       parsing the JS bundle and rendering the app, which is most of the
+       delay Lighthouse reports as "LCP request discovery". -->
+  <link rel="preload" as="image" href="/GoldenDiwaliFestivalBanner.webp" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link

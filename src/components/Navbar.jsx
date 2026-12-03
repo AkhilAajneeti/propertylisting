@@ -80,7 +80,13 @@ function CustomNavbar() {
       <Navbar bg="light" expand="lg" className="py-3">
         <Container>
           <Navbar.Brand as={Link} to="/">
-            <img src="/JV-Logo.png" alt="Logo" className="jv-logo" width="145" />
+            <img
+              src="/JV-Logo.webp"
+              alt="Jenika Ventures"
+              className="jv-logo"
+              width="145"
+              height="95"
+            />
           </Navbar.Brand>
 
           <Navbar.Toggle onClick={handleShow} />
@@ -222,7 +228,7 @@ function CustomNavbar() {
 
             <Nav>
               <Nav.Link href="tel:+919999570772" className="call-btn2">
-                <img src="/phone-call.png" alt="phone Button" />
+                <img src="/phone-call.png" alt="phone Button" width="32" height="32" />
                 9999570772
               </Nav.Link>
 
@@ -235,7 +241,13 @@ function CustomNavbar() {
       <Offcanvas show={show} onHide={handleClose} placement="end">
         <Offcanvas.Header closeButton>
           <Navbar.Brand as={Link} to="/" onClick={handleClose}>
-            <img src="/JV-Logo.png" alt="Logo" className="jv-logo" width="145" />
+            <img
+              src="/JV-Logo.webp"
+              alt="Jenika Ventures"
+              className="jv-logo"
+              width="145"
+              height="95"
+            />
           </Navbar.Brand>
         </Offcanvas.Header>
 
@@ -472,7 +484,7 @@ function CustomNavbar() {
 
             <Nav className="mobile_button mt-3 d-flex justify-content-center">
               <Nav.Link href="tel:+919999570772" className="call-btn2">
-                <img src="/phone-call.png" alt="phone Button" />
+                <img src="/phone-call.png" alt="phone Button" width="32" height="32" />
                 9999570772
               </Nav.Link>
             </Nav>

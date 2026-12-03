@@ -97,14 +97,25 @@ const Home = () => {
       <div className="dw-banner">
         <img
           className="dw-banner__art"
-          src="/GoldenDiwaliFestivalBanner.png"
+          src="/GoldenDiwaliFestivalBanner.webp"
           alt="The Billionaires Property Festival - Buy 1 Get 1 Free"
+          width="1920"
+          height="655"
+          fetchPriority="high"
+          decoding="async"
         />
 
         <div className="dw-banner__cta">
           <div className="dw-gift">
             <span className="dw-gift__halo" aria-hidden="true" />
-            <img src="/gift.png" alt="" aria-hidden="true" />
+            <img
+              src="/gift.webp"
+              alt=""
+              aria-hidden="true"
+              width="232"
+              height="189"
+              decoding="async"
+            />
           </div>
 
 

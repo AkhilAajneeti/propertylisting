@@ -46,7 +46,14 @@ const Testimonial = ({ bgColor }) => {
                 data-aos="fade-up"
                 data-aos-duration="1000"
               >
-                <img src="/icons8-home.gif" alt="clientImg" className="gif" />
+                <img
+                  src="/icons8-home.gif"
+                  alt="clientImg"
+                  className="gif"
+                  width="64"
+                  height="64"
+                  loading="lazy"
+                />
                 Client Testimonial
               </p>
               <h2
