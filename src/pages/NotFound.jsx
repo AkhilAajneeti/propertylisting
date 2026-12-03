@@ -15,26 +15,53 @@ const NotFound = () => {
         noindex
       />
 
-      <div className="notfound-wrap">
-        <h1 className="notfound-code">404</h1>
+      <section className="nf-sky">
+        {/* Drifting clouds behind the artwork. Pure CSS shapes, no extra
+            requests, and aria-hidden so a screen reader skips them. */}
+        <span className="nf-cloud nf-cloud--1" aria-hidden="true" />
+        <span className="nf-cloud nf-cloud--2" aria-hidden="true" />
+        <span className="nf-cloud nf-cloud--3" aria-hidden="true" />
+        <span className="nf-cloud nf-cloud--4" aria-hidden="true" />
 
-        <h2 className="notfound-title mainFont">Page not found</h2>
+        <div className="nf-inner">
+          <div className="nf-art-wrap">
+            <img
+              className="nf-art"
+              src="/404.webp"
+              alt="The number 404 formed out of clouds, with a paper plane flying past"
+              width="1100"
+              height="536"
+              fetchPriority="high"
+              decoding="async"
+            />
+          </div>
 
-        <p className="notfound-text">
-          The page you are looking for may have been moved, renamed, or is no
-          longer available.
-        </p>
+          <h1 className="nf-title mainFont">This page drifted away</h1>
 
-        <div className="notfound-actions">
-          <Link to="/" className="notfound-btn">
-            Back to Home
-          </Link>
+          <p className="nf-text">
+            The link may be mistyped, or the page has been moved or retired.
+            Let us point you somewhere useful instead.
+          </p>
 
-          <Link to="/projects" className="notfound-btn notfound-btn-alt">
-            View Projects
-          </Link>
+          <div className="nf-actions">
+            <Link to="/" className="nf-btn">
+              Back to Home
+            </Link>
+
+            <Link to="/projects" className="nf-btn nf-btn--ghost">
+              Browse Projects
+            </Link>
+          </div>
+
+          <div className="nf-links">
+            <span className="nf-links__label">Or try:</span>
+            <Link to="/whoweare">Who We Are</Link>
+            <Link to="/career">Careers</Link>
+            <Link to="/blog">Blog</Link>
+            <Link to="/contact">Contact Us</Link>
+          </div>
         </div>
-      </div>
+      </section>
     </>
   );
 };
