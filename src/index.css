@@ -43,6 +43,13 @@
   display: block;
 }
 
+/* <picture> is inline by default, so it would sit on a text baseline and
+   add a few stray pixels under each slide. The <img> inside is already
+   display:block; this makes the wrapper match it. */
+.mySwiper picture {
+  display: block;
+}
+
 .search-overlay {
   position: absolute;
   top: 50%;

@@ -107,68 +107,83 @@ export default function Slider() {
         >
           {/* Slide 1 */}
           <SwiperSlide>
-            <img
-              src="/banner-6.jpeg"
-              alt="Luxury Properties Delhi NCR"
-              className="slide-img d-none d-sm-block"
-              width="1920"
-              height="600"
-              loading="eager"
-              decoding="async"
-            />
-            <img
-              src="/mobBig-1.jpeg"
-              alt="Luxury Properties Delhi NCR"
-              className="slide-img d-sm-none"
-              width="390"
-              height="700"
-              loading="eager"
-              decoding="async"
-            />
+            {/* Both files used to be in the DOM, one hidden with
+                d-none/d-sm-none. Display:none does not stop a download, so
+                every phone fetched the 1920px banner as well and never
+                showed it. <picture> makes the browser pick one and fetch
+                only that. width/height on <source> keeps the aspect ratio
+                known before the image lands, so there is still no shift. */}
+            <picture>
+              <source
+                media="(max-width: 575.98px)"
+                srcSet="/mobBig-1.jpeg"
+                width="390"
+                height="700"
+              />
+              <img
+                src="/banner-6.jpeg"
+                alt="Luxury Properties Delhi NCR"
+                className="slide-img"
+                width="1920"
+                height="600"
+                loading="eager"
+                decoding="async"
+              />
+            </picture>
           </SwiperSlide>
 
           {/* Slide 2 */}
           <SwiperSlide>
-            <img
-              src="/banner-7.jpeg"
-              alt="Top Commercial Property in NCR"
-              className="slide-img d-none d-sm-block"
-              width="1920"
-              height="600"
-              loading="lazy"
-              decoding="async"
-            />
-            <img
-              src="/mobBig-2.jpeg"
-              alt="Top Commercial Property in NCR"
-              className="slide-img d-sm-none"
-              width="390"
-              height="700"
-              loading="lazy"
-              decoding="async"
-            />
+            {/* Both files used to be in the DOM, one hidden with
+                d-none/d-sm-none. Display:none does not stop a download, so
+                every phone fetched the 1920px banner as well and never
+                showed it. <picture> makes the browser pick one and fetch
+                only that. width/height on <source> keeps the aspect ratio
+                known before the image lands, so there is still no shift. */}
+            <picture>
+              <source
+                media="(max-width: 575.98px)"
+                srcSet="/mobBig-2.jpeg"
+                width="390"
+                height="700"
+              />
+              <img
+                src="/banner-7.jpeg"
+                alt="Top Commercial Property in NCR"
+                className="slide-img"
+                width="1920"
+                height="600"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
           </SwiperSlide>
 
           {/* Slide 3 */}
           <SwiperSlide>
-            <img
-              src="/banner-9.jpeg"
-              alt="Invest in Premium Real Estate"
-              className="slide-img d-none d-sm-block"
-              width="1920"
-              height="600"
-              loading="lazy"
-              decoding="async"
-            />
-            <img
-              src="/mobBig-1.jpeg"
-              alt="Invest in Premium Real Estate"
-              className="slide-img d-sm-none"
-              width="390"
-              height="700"
-              loading="lazy"
-              decoding="async"
-            />
+            {/* Both files used to be in the DOM, one hidden with
+                d-none/d-sm-none. Display:none does not stop a download, so
+                every phone fetched the 1920px banner as well and never
+                showed it. <picture> makes the browser pick one and fetch
+                only that. width/height on <source> keeps the aspect ratio
+                known before the image lands, so there is still no shift. */}
+            <picture>
+              <source
+                media="(max-width: 575.98px)"
+                srcSet="/mobBig-1.jpeg"
+                width="390"
+                height="700"
+              />
+              <img
+                src="/banner-9.jpeg"
+                alt="Invest in Premium Real Estate"
+                className="slide-img"
+                width="1920"
+                height="600"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
           </SwiperSlide>
         </Swiper>
 
