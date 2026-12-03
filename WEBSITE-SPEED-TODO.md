@@ -86,6 +86,39 @@ Festival page ka background 5001 pixel chaudi thi (zaroorat se 2.5 guna badi).
 
 ---
 
+## 🧪 Push karne se pehle ye test karo
+
+Code splitting ke baad ek baar khud check kar lena. Main browser chala ke test nahi kar paaya, isliye ye zaroori hai.
+
+```
+npm run build
+npm run preview
+```
+
+Phir jo link aaye use kholo aur ye sab click karke dekho:
+
+- [ ] Homepage khulta hai, slider chalta hai
+- [ ] Projects → koi ek project kholo
+- [ ] Career → filter use karo → koi job kholo
+- [ ] Blog → koi blog kholo → share button
+- [ ] News & Media → koi news kholo
+- [ ] Contact → form bharo
+- [ ] Our Team, Who We Are, Awards
+- [ ] Client Registration, Doorstep Property Access
+- [ ] Billionaires Property Festival
+- [ ] Koi galat URL daalo (jaise /abcd) → 404 page aana chahiye
+- [ ] Har page pe footer apni jagah pe hai, kood nahi raha
+
+Page badalte waqt ek pal ke liye chhota loading animation aa sakta hai — **ye normal hai**, isi se speed badhi hai.
+
+Agar kuch bhi toota lage:
+```
+git reset --hard fa30a62
+```
+Code splitting hat jaayega, baaki sab kaam rahega.
+
+---
+
 ## 🚨 SABSE BADI CHEEZ - server pe gzip band hai
 
 3 December ko live website check ki. Ye mila:
@@ -103,6 +136,8 @@ Wahi file gzip ke saath **1.58 MB se 511 KB** ho jaati hai. Ye code splitting se
 
 **Ready file:** `deploy/nginx-jenikaventures.conf`
 
+**Note:** Ye server ka kaam hai, frontend se nahi ho sakta. Humein server access nahi hai, isliye file bas ready rakhi hai. Jab bhi hosting/server wale se baat ho, ye file unhe de dena.
+
 Ise server wale banda / hosting support ko de do. Usme step-by-step likha hai, aur safety check bhi (`nginx -t` pehle chalana hai, tabhi reload karna hai).
 
 **Ye sabse pehle karao.** Baaki sab iske baad.
@@ -111,21 +146,17 @@ Ise server wale banda / hosting support ko de do. Usme step-by-step likha hai, a
 
 ## ⏳ PENDING — ab aage kya karna hai
 
-### 🔴 Kaam #1 — Sabse bada fayda yahi dega
-**Website ka code tukdon mein baantna**
+### ✅ Kaam #1 — HO GAYA: Code tukdon mein baant diya
 
-Abhi kya ho raha hai: website ka saara code **ek hi 1.6 MB ki file** mein hai. Matlab jo banda sirf homepage khol raha hai, use bhi ye sab download karna pad raha hai:
+Pehle website ka saara code **ek hi 1.58 MB file** mein tha. Homepage kholne wale ko bhi PDF banane ka code, confetti, saare forms — sab download karna padta tha.
 
-- Map ka poora code (jo sirf Contact page pe chahiye)
-- PDF banane ka code (jo sirf Project page pe chahiye)
-- Photo gallery ka code
-- Form ka code
+Ab har page ka code alag file mein hai. Jo page khulega, sirf uska code aayega.
 
-Fix: har page ka code alag kar do, jo page khule sirf uska code download ho.
+- **Homepage: 1,579 KB se 928 KB (41% kam)**
+- PDF wala code (400 KB) ab sirf Payment page pe download hota hai
+- Homepage jaan-boojh kar normal rakha hai — wo sabse zyada khulta hai, usme extra wait nahi hona chahiye
 
-- **Fayda:** Homepage 1.6 MB se ghatkar ~400 KB. Score mein **15–20 points** ka jump
-- **Risk:** Thoda hai. Ek page se dusre page jaate waqt ek chhota sa loading moment aa sakta hai. Isliye ye alag se, akele commit karenge — taaki kuch gadbad ho to turant wapas kiya ja sake
-- **Time:** 1–2 ghante + testing
+**⚠️ Push karne se pehle test zaroor karo** (neeche list hai)
 
 ### 🟡 Kaam #2 — Server settings
 **Browser ko photos yaad rakhne do (caching)**
@@ -194,7 +225,7 @@ LCP 2.7s se 16.2s hamare changes se nahi ho sakta. Ya to doosra test **mobile** 
 |---|---|
 | Shuru mein | 58 |
 | Abhi (step 1–10 ke baad) | ~65–70 |
-| Code splitting ke baad | ~85 |
+| Code splitting ke baad (ho gaya) | ~85 |
 | Caching + video + GTM ke baad | ~90–93 |
 
 ### Ek honest baat — 100/100 mushkil hai
@@ -224,4 +255,4 @@ Hua kya: ye test **`npm run dev`** (local development server) pe chala hai. Dev 
 
 ---
 
-*Last update: 3 December 2026 (mobile test + live server check ke baad)*
+*Last update: 3 December 2026 (code splitting ke baad)*
