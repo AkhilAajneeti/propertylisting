@@ -60,6 +60,25 @@ Ye speed se related nahi, par kaam karte waqt mile:
 - **LinkedIn ka link galat tha.** Footer aur Contact page pe LinkedIn ka button `/admin/dashboard/` pe jaa raha tha — ye sirf page ke admin ke liye khulta hai. Normal visitor ko error ya login page milta tha. Ab sahi company page khulega.
 - **Blog/News ke Share button kaam hi nahi kar rahe the.** Facebook/LinkedIn/Twitter ke share icons the, par click karne pe kuch nahi hota tha (link hi nahi laga tha). Ab sach mein share hota hai.
 
+### 8. Font ab page ko rok nahi raha ← *naya*
+Pehle browser ko Google se font aane ka intezaar karna padta tha, tab jaake page dikhta tha (~310 ms waste).
+Ab font background mein aata hai, page turant dikhta hai.
+
+- **Fayda:** Page ~310 ms jaldi dikhta hai
+- **Chhota side-effect:** Bahut slow internet pe ek pal ke liye default font dikh sakta hai, phir Poppins aa jaayega
+
+### 9. 970 KB ki bekaar CSS nikaali ← *naya*
+Do CSS rules the (`.bg-advisory`, `.bg-img1`) jo kahin use hi nahi ho rahe the, par unki wajah se do bhaari photos har build mein ja rahi thi.
+
+- yyg8.jpg ki duplicate copy (845 KB) + slider-shape-2.png (125 KB)
+- **Fayda:** Website ka size 970 KB kam
+
+### 10. yyg8.jpg photo halki ki ← *naya*
+Festival page ka background 5001 pixel chaudi thi (zaroorat se 2.5 guna badi).
+
+- **825 KB → 83 KB (90% kam)**
+- Dikhne mein koi farq nahi
+
 ---
 
 ## ⏳ PENDING — ab aage kya karna hai
@@ -120,10 +139,33 @@ Ye abhi bhi bhaari hain aur use ho rahi hain:
 
 ## 📊 Score ka andaza
 
+### ⚠️ Ek zaroori baat test ke baare mein
+
+Doosra PageSpeed test bilkul alag conditions mein chala — isliye score compare karna galat hoga:
+
+| Metric | Pehla test | Doosra test |
+|---|---|---|
+| FCP | 1.0 s | 8.1 s |
+| LCP | 2.7 s | 16.2 s |
+| CLS | 0.325 | **0** ✅ |
+
+LCP 2.7s se 16.2s hamare changes se nahi ho sakta. Ya to doosra test **mobile** pe tha (pehla desktop), ya us waqt server slow tha.
+
+**Hamesha ek hi setting pe test karo** (dono baar mobile, ya dono baar desktop) — tabhi comparison sahi hoga.
+
+### Jo pakka sudhra
+
+| Cheez | Pehle | Ab |
+|---|---|---|
+| CLS (page hilna) | 0.325 ❌ | **0** ✅ |
+| Accessibility | 82 | **94** ✅ |
+| SEO | — | **100** ✅ |
+| Best Practices | — | 92 |
+
 | Stage | Score |
 |---|---|
 | Shuru mein | 58 |
-| Abhi (step 1–7 ke baad) | ~65–70 |
+| Abhi (step 1–10 ke baad) | ~65–70 |
 | Code splitting ke baad | ~85 |
 | Caching + video + GTM ke baad | ~90–93 |
 
@@ -135,4 +177,4 @@ Accessibility ka 100 zaroor mil sakta hai — wo asaan bhi hai aur safe bhi.
 
 ---
 
-*Last update: 3 December 2026*
+*Last update: 3 December 2026 (dusre PageSpeed test ke baad)*

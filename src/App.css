@@ -4140,12 +4140,9 @@ p {
 /* Large screens */
 
 
-.bg-advisory {
-  background-image: url('/public/yyg8.jpg');
-  background-position: center;
-  background-repeat: none;
-  background-size: cover;
-}
+/* .bg-advisory and .bg-img1 removed: no JSX used either class, but their
+   url() kept Vite bundling a second copy of yyg8.jpg (845 KB) and
+   slider-shape-2.png (125 KB) into the build. */
 
 
 .team-card {
@@ -4210,14 +4207,6 @@ p {
   font-size: 18px;
 }
 
-/* extra */
-.bg-img1 {
-  background-image: url('/public/ourTeam/slider-shape-2.png');
-  background-position: center;
-  background-size: cover;
-  width: 100%;
-  height: 100%;
-}
 
 
 /* remove work */
@@ -5236,7 +5225,7 @@ p {
   position: absolute;
   /* bled past the edges so the slow drift never exposes a bare corner */
   inset: -5% -3%;
-  background: url("/yyg8.jpg") center bottom / cover no-repeat;
+  background: url("/yyg8.webp") center bottom / cover no-repeat;
   mix-blend-mode: multiply;
   opacity: 0.6;
   pointer-events: none;
