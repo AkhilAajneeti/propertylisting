@@ -4,7 +4,11 @@ import { BrowserRouter } from "react-router-dom";
 import { Provider } from "react-redux";
 import store from "./redux/store";
 import "bootstrap/dist/css/bootstrap.min.css";
-import "bootstrap/dist/js/bootstrap.bundle.min.js";
+// bootstrap.bundle.min.js removed: nothing in src/ uses it. There are no
+// data-bs-* attributes anywhere and no `new bootstrap.*` calls. The Navbar
+// and DetailPageNavbar use react-bootstrap, which ships its own React
+// implementations and does not need Bootstrap's own script. Only the CSS
+// is still imported, above.
 import "./index.css";
 import App from "./App.jsx";
 import { ToastContainer } from "react-toastify";
