@@ -204,6 +204,7 @@ export default function Slider() {
                 />
                 <select
                   name="location"
+                  aria-label="Filter properties by location"
                   value={filters.location}
                   onChange={handleFilterChange}
                   disabled={!uniqueLocation.length}

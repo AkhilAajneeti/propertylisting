@@ -839,6 +839,7 @@ const DoorstepPropertyAccess = () => {
                         </label>
                         <select
                           name="preferred_time"
+                          aria-label="Meeting time"
                           value={form.preferred_time}
                           onChange={handleChange}
                           className={fieldClass("preferred_time")}
@@ -878,6 +879,7 @@ const DoorstepPropertyAccess = () => {
                         </label>
                         <select
                           name="interested_in"
+                          aria-label="Preferred property type"
                           value={form.interested_in}
                           onChange={handleChange}
                           className={fieldClass("interested_in")}
@@ -902,6 +904,7 @@ const DoorstepPropertyAccess = () => {
                         </label>
                         <select
                           name="investment_budget"
+                          aria-label="Investment budget"
                           value={form.investment_budget}
                           onChange={handleChange}
                           className={fieldClass("investment_budget")}

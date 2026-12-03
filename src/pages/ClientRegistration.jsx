@@ -838,6 +838,7 @@ const ClientRegistration = () => {
                             </label>
                             <select
                               name="meeting_time"
+                              aria-label="Meeting time"
                               value={form.meeting_time}
                               onChange={handleChange}
                               className={fieldClass("meeting_time")}
@@ -897,6 +898,7 @@ const ClientRegistration = () => {
                             </label>
                             <select
                               name="preferred_property_type"
+                              aria-label="Preferred property type"
                               value={form.preferred_property_type}
                               onChange={handleChange}
                               className={fieldClass("preferred_property_type")}

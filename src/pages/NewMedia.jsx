@@ -193,6 +193,7 @@ const NewMedia = () => {
               <select
                 className="form-select form-select-sm d-inline-block"
                 style={{ width: "120px" }}
+                aria-label="Filter news by category"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
               >
@@ -210,6 +211,7 @@ const NewMedia = () => {
               <select
                 className="form-select form-select-sm d-inline-block"
                 style={{ width: "80px" }}
+                aria-label="Filter news by year"
                 value={year}
                 onChange={(e) => setYear(e.target.value)}
               >

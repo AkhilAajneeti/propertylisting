@@ -239,6 +239,7 @@ const Projects = () => {
             <div className="filter-select">
               <select
                 name="city"
+                aria-label="Filter projects by city"
                 value={filters.city}
                 onChange={handleFilterChange}
               >
@@ -256,6 +257,7 @@ const Projects = () => {
             <div className="filter-select">
               <select
                 name="location"
+                aria-label="Filter projects by location"
                 value={filters.location}
                 onChange={handleFilterChange}
               >
@@ -274,6 +276,7 @@ const Projects = () => {
             <div className="filter-select">
               <select
                 name="configuration"
+                aria-label="Filter projects by configuration"
                 value={filters.configuration}
                 onChange={handleFilterChange}
               >
