@@ -3,35 +3,40 @@ import Navbar from "./components/Navbar";
 import { Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import Footer from "./components/Footer";
-import Blog from "./pages/Blog";
-import Whoweare from "./pages/Whoweare";
-import OurTeam from "./pages/OurTeam";
-import NewMedia from "./pages/NewMedia";
-import ClientTestimonials from "./pages/ClientTestimonials";
-import Contact from "./pages/Contact";
-import Career from "./pages/Career";
-import Projects from "./pages/Projects";
-import ProjectDetailPage from "./pages/ProjectDetailPage";
-import BlogDetailPage from "./pages/BlogDetailPage";
-import Awards from "./pages/Awards";
 import RefreshFromTop from "./components/RefreshFromTop";
-import Thankyou from "./pages/Thankyou";
-import JobDescription from "./pages/JobDescription";
-import NewsDetailPage from "./pages/NewsDetailPage";
-import SearchedProject from "./pages/SearchedProject";
-import { useEffect } from "react";
+import Loader from "./components/Loader";
+import { lazy, Suspense, useEffect } from "react";
 import Lenis from "@studio-freight/lenis";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import gsap from "gsap";
-import PrivacyPolicy from "./pages/PrivacyPolicy";
-import TermsCondition from "./pages/TermsCondition";
-import IpoAdvisory from "./pages/IpoAdvisory";
-import DoorstepPropertyAccess from "./pages/DoorstepPropertyAccess";
-import ClientRegistration from "./pages/ClientRegistration";
-import PaymentStatus from "./pages/PaymentStatus";
-import BillionairesPropertyFestival from "./pages/BillionairesPropertyFestival";
-import NotFound from "./pages/NotFound";
 gsap.registerPlugin(ScrollTrigger); // 👈 REQUIRED
+
+// Every page except Home is loaded only when someone actually opens it.
+// Home stays a normal import: it is the most visited page and the one
+// Lighthouse measures, so it must not wait on a second request.
+const Blog = lazy(() => import("./pages/Blog"));
+const Whoweare = lazy(() => import("./pages/Whoweare"));
+const OurTeam = lazy(() => import("./pages/OurTeam"));
+const NewMedia = lazy(() => import("./pages/NewMedia"));
+const ClientTestimonials = lazy(() => import("./pages/ClientTestimonials"));
+const Contact = lazy(() => import("./pages/Contact"));
+const Career = lazy(() => import("./pages/Career"));
+const Projects = lazy(() => import("./pages/Projects"));
+const ProjectDetailPage = lazy(() => import("./pages/ProjectDetailPage"));
+const BlogDetailPage = lazy(() => import("./pages/BlogDetailPage"));
+const Awards = lazy(() => import("./pages/Awards"));
+const Thankyou = lazy(() => import("./pages/Thankyou"));
+const JobDescription = lazy(() => import("./pages/JobDescription"));
+const NewsDetailPage = lazy(() => import("./pages/NewsDetailPage"));
+const SearchedProject = lazy(() => import("./pages/SearchedProject"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const TermsCondition = lazy(() => import("./pages/TermsCondition"));
+const IpoAdvisory = lazy(() => import("./pages/IpoAdvisory"));
+const DoorstepPropertyAccess = lazy(() => import("./pages/DoorstepPropertyAccess"));
+const ClientRegistration = lazy(() => import("./pages/ClientRegistration"));
+const PaymentStatus = lazy(() => import("./pages/PaymentStatus"));
+const BillionairesPropertyFestival = lazy(() => import("./pages/BillionairesPropertyFestival"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 function App() {
   useEffect(() => {
     // A phone's address bar sliding in and out fires resize. The old
@@ -77,7 +82,17 @@ function App() {
       {/* Landmark for screen readers - lets them skip the nav
           straight to the page content. Plain wrapper, no styles. */}
       <main>
-        <Routes>
+        {/* Shown only while a lazily-loaded page is still arriving.
+            min-height keeps the footer from jumping up for that moment,
+            which would otherwise show up as layout shift. */}
+        <Suspense
+          fallback={
+            <div style={{ minHeight: "100vh" }} aria-busy="true">
+              <Loader />
+            </div>
+          }
+        >
+          <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/whoweare" element={<Whoweare />} />
         <Route path="/blog" element={<Blog />} />
@@ -112,7 +127,8 @@ function App() {
         />
         {/* Last, so it only catches what nothing above matched. */}
         <Route path="*" element={<NotFound />} />
-        </Routes>
+          </Routes>
+        </Suspense>
       </main>
       <Footer />
     </>
