@@ -25,8 +25,14 @@
 
   <!-- The LCP element. Without this the browser only discovers it after
        parsing the JS bundle and rendering the app, which is most of the
-       delay Lighthouse reports as "LCP request discovery". -->
-  <link rel="preload" as="image" href="/GoldenDiwaliFestivalBanner.webp" fetchpriority="high" />
+       delay Lighthouse reports as "LCP request discovery".
+
+       With the festival banner commented out of Home.jsx, the first hero
+       slide is now the largest thing painted. The two media queries match
+       the <picture> breakpoint in Slider.jsx exactly, so only the file that
+       will actually be shown is fetched. -->
+  <link rel="preload" as="image" href="/banner-6.jpeg" media="(min-width: 576px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="/mobBig-1.jpeg" media="(max-width: 575.98px)" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Loaded without blocking the first paint. A plain <link rel="stylesheet">

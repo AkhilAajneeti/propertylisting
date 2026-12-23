@@ -94,6 +94,20 @@ const Home = () => {
           </div>
         </div>
       </div>
+      {/* ================== THE BILLIONAIRES PROPERTY FESTIVAL ==================
+          Hidden on 23 Dec 2026. The offer ran 11 October - 15 November 2026,
+          so the banner had been advertising an expired promotion for five
+          weeks. The dates are baked into the image, so a new artwork is
+          needed before this goes back up.
+
+          To bring it back: delete this opening comment line and the closing
+          one at the bottom of the block, and restore the "Gold rim" note to
+          a JSX comment. The preload for the banner in index.html was removed
+          at the same time and needs putting back too.
+
+          The festival page itself is untouched and still reachable at
+          /billionaires-property-festival.
+
       <div className="dw-banner">
         <img
           className="dw-banner__art"
@@ -119,8 +133,8 @@ const Home = () => {
           </div>
 
 
-          {/* Gold rim is a padded wrapper around an inner maroon pill - a
-              plain border cannot take a gradient. */}
+          NOTE: Gold rim is a padded wrapper around an inner maroon pill -
+          a plain border cannot take a gradient.
           <Link to="/billionaires-property-festival" className="dw-reveal">
             <span className="dw-reveal__inner">
               <svg className="dw-reveal__gift" viewBox="0 0 24 24" aria-hidden="true">
@@ -144,6 +158,7 @@ const Home = () => {
 
         <span className="dw-banner__tc">T&amp;C Apply</span>
       </div>
+      ================== END FESTIVAL BANNER ================== */}
 
       <Slider />
       <Counter />
