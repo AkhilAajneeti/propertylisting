@@ -69,27 +69,27 @@ const Home = () => {
       <div className="dpa-marquee">
         <div className="dpa-marquee__track">
           <div className="dpa-marquee__item">
-            <span className="dpa-marquee__hl">GRAND FESTIVE DAYS coming your way</span>
+            <span className="dpa-marquee__hl">“Real Estate ki Home Delivery”</span>
             <span className="dpa-marquee__sep">✦</span>
-            <span className="dpa-marquee__cta">To know more, call</span>
+            <span className="dpa-marquee__cta">Call now to book your Doorstep Access</span>
             <span className="dpa-marquee__phone">📞 6390509090</span>
           </div>
           <div className="dpa-marquee__item" aria-hidden="true">
-            <span className="dpa-marquee__hl">GRAND FESTIVE DAYS coming your way</span>
+            <span className="dpa-marquee__hl">“Real Estate ki Home Delivery”</span>
             <span className="dpa-marquee__sep">✦</span>
-            <span className="dpa-marquee__cta">To know more, call</span>
+            <span className="dpa-marquee__cta">Call now to book your Doorstep Access</span>
             <span className="dpa-marquee__phone">📞 6390509090</span>
           </div>
           <div className="dpa-marquee__item" aria-hidden="true">
-            <span className="dpa-marquee__hl">GRAND FESTIVE DAYS coming your way</span>
+            <span className="dpa-marquee__hl">“Real Estate ki Home Delivery”</span>
             <span className="dpa-marquee__sep">✦</span>
-            <span className="dpa-marquee__cta">To know more, call</span>
+            <span className="dpa-marquee__cta">Call now to book your Doorstep Access</span>
             <span className="dpa-marquee__phone">📞 6390509090</span>
           </div>
           <div className="dpa-marquee__item" aria-hidden="true">
-            <span className="dpa-marquee__hl">GRAND FESTIVE DAYS coming your way</span>
+            <span className="dpa-marquee__hl">“Real Estate ki Home Delivery”</span>
             <span className="dpa-marquee__sep">✦</span>
-            <span className="dpa-marquee__cta">To know more, call</span>
+            <span className="dpa-marquee__cta">Call now to book your Doorstep Access</span>
             <span className="dpa-marquee__phone">📞 6390509090</span>
           </div>
         </div>
