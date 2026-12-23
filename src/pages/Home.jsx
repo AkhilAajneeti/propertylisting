@@ -65,7 +65,15 @@ const Home = () => {
         title="Jenika Ventures Private Limited | Buy Luxury & Commercial Property in Delhi NCR"
         description="Explore luxury apartments, commercial properties, office spaces, and retail shops in Noida, Gurgaon, and Delhi NCR. Invest in RERA-approved projects with high returns."
       />
-      {/* ================== MARQUEE ================== */}
+      {/* ================== MARQUEE ==================
+          Hidden on 23 Dec 2026 at the owner's request, along with the
+          festival banner below.
+
+          To bring it back: delete this opening comment line and the
+          closing one. Nothing else was changed - the wording is the
+          Doorstep Access copy restored in 55f5b75, and the styles
+          (.dpa-marquee*) are still in index.css.
+
       <div className="dpa-marquee">
         <div className="dpa-marquee__track">
           <div className="dpa-marquee__item">
@@ -94,6 +102,8 @@ const Home = () => {
           </div>
         </div>
       </div>
+      ================== END MARQUEE ================== */}
+
       {/* ================== THE BILLIONAIRES PROPERTY FESTIVAL ==================
           Hidden on 23 Dec 2026. The offer ran 11 October - 15 November 2026,
           so the banner had been advertising an expired promotion for five
